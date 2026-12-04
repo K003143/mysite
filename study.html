@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정보처리기사 1급 학습 관리</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eef4ef;
+      color: #172e26;
+      font: 1rem/1.6 system-ui, sans-serif;
+      word-break: keep-all;
+    }
+
+    header { background: #163d30; color: #fff; padding: 2rem 0; }
+    .container { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+    header a { color: #d7efab; }
+    h1 { margin: 0.75rem 0 0; font-size: clamp(1.7rem, 5vw, 2.75rem); }
+    h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+    main { display: grid; gap: 1rem; padding-block: 1rem 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+    section {
+      padding: clamp(1rem, 4vw, 1.75rem);
+      border: 1px solid #cedfd6;
+      border-radius: 1rem;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .progress { margin: 0; font-size: 2rem; font-weight: 700; }
+    p { margin: 0.5rem 0 0; }
+    label { display: grid; gap: 0.25rem; margin-block: 0.7rem; font-weight: 600; }
+
+    input, button {
+      min-height: 2.75rem;
+      max-width: 100%;
+      border: 1px solid #748d81;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      font: inherit;
+    }
+
+    button { background: #215d48; border-color: #215d48; color: #fff; cursor: pointer; }
+    button.secondary { background: #fff; color: #215d48; }
+    button:hover { box-shadow: inset 0 0 0 2px #8eae9d; }
+    :focus-visible { outline: 3px solid #4c8169; outline-offset: 3px; }
+    ul { padding: 0; margin: 0; list-style: none; }
+    li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    li + li { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #cedfd6; }
+    [role="alert"]:empty, [role="status"]:empty { display: none; }
+    [role="alert"] { color: #8f241e; }
+
+    @media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }
+  </style>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html">사하청년창업지원센터</a>
+      <h1>정보처리기사 1급 학습 관리</h1>
+      <p>4주 동안 기출문제 3회분 풀기</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section aria-labelledby="progress-heading">
+        <h2 id="progress-heading">완료한 기출 회차</h2>
+        <p id="progress" class="progress">0 / 3회</p>
+        <p id="goal-period">시작일을 등록해 주세요.</p>
+      </section>
+
+      <section aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading">오늘 복습할 문제</h2>
+        <p id="reviews-empty">복습할 문제가 없습니다.</p>
+        <ul id="review-list"></ul>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section aria-labelledby="goal-heading">
+        <h2 id="goal-heading">학습 목표</h2>
+        <form id="goal-form">
+          <label>시작일 <input name="start" type="date" required></label>
+          <button type="submit">목표 저장</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="record-heading">
+        <h2 id="record-heading">학습 기록 등록</h2>
+        <form id="record-form">
+          <label>학습 날짜 <input name="date" type="date" required></label>
+          <label>기출 회차 <input name="round" type="text" placeholder="예시 2024년 1회" required></label>
+          <label>틀린 문제 번호 <input name="problems" type="text" placeholder="예시 3, 8, 15"></label>
+          <label>복습 예정일 <input name="reviewDate" type="date"></label>
+          <button type="submit">기록 저장</button>
+          <button id="cancel-edit" type="button" class="secondary" hidden>수정 취소</button>
+        </form>
+      </section>
+    </div>
+
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">학습 기록</h2>
+      <p id="records-empty">등록한 학습 기록이 없습니다.</p>
+      <ul id="record-list"></ul>
+    </section>
+
+    <p id="message" role="status"></p>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>

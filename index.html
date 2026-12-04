@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="사하청년창업지원센터의 주사업 분야와 문의처를 안내합니다.">
+  <meta name="description" content="사하청년창업지원센터 소개, 자격증 학습 관리, AI 활용과 창업 준비 자료를 안내합니다.">
   <title>사하청년창업지원센터</title>
   <style>
     * { box-sizing: border-box; }
@@ -16,7 +16,7 @@
       word-break: keep-all;
     }
 
-    h1, h2, p, dl, dd { margin: 0; }
+    h1, h2, h3, p, dl, dd, figure { margin: 0; }
     a { color: inherit; }
 
     .container {
@@ -122,6 +122,32 @@
 
     output:not(:empty) { margin-top: 1rem; }
 
+    .hero nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .hero nav a { margin-top: 0; }
+
+    .resources { padding-block: 0.5rem 3rem; }
+    .resources h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    .resources h3 { font-size: 1.125rem; }
+    .resource-intro { margin: 0.5rem 0 1.5rem; color: #435d51; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .document-card { display: grid; gap: 0.75rem; grid-template-rows: auto 1fr auto; }
+    .resources a { color: #215d48; font-weight: 650; text-underline-offset: 0.2em; }
+    .gallery { margin-top: 1.5rem; }
+    .gallery .card { overflow: hidden; padding: 0; }
+    .gallery img { display: block; width: 100%; height: auto; }
+    .gallery figcaption { padding: 1rem; }
+    .gallery figcaption p { margin-top: 0.25rem; color: #435d51; }
+
+    @media (max-width: 48rem) {
+      .resource-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 40rem) {
       .details { grid-template-columns: 1fr; }
     }
@@ -135,6 +161,7 @@
         <p>교육 및 컨설팅</p>
         <nav aria-label="주 메뉴">
           <a href="study.html">자격증 학습 관리</a>
+          <a href="#resources">성장·창업 자료</a>
           <a href="mailto:11@dau.ac.kr">이메일 문의</a>
         </nav>
       </div>
@@ -165,6 +192,59 @@
         <output id="greeting" for="name" aria-live="polite"></output>
       </section>
     </div>
+
+    <section id="resources" class="container resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">성장·창업 자료</h2>
+      <p class="resource-intro">AI 활용, 창업 준비, 커리어 탐색을 위한 개인 계획과 포트폴리오 자료입니다.</p>
+
+      <div class="resource-grid">
+        <article class="card document-card">
+          <h3>2027년 나의 성장 실행계획서</h3>
+          <p>AI를 활용한 온라인 창업, 개인 업무 자동화, 디지털 상품 제작 목표와 실행 기준을 정리했습니다.</p>
+          <a href="data/2027%EB%85%84_%EB%82%98%EC%9D%98_%EC%84%B1%EC%9E%A5_%EC%8B%A4%ED%96%89%EA%B3%84%ED%9A%8D%EC%84%9C_%EC%B5%9C%EC%A2%85%EB%B3%B8.docx" download aria-label="2027년 나의 성장 실행계획서 Word 문서 다운로드">Word 문서 다운로드</a>
+        </article>
+        <article class="card document-card">
+          <h3>AI 활용 성장 계획서</h3>
+          <p>주 5시간 이내로 창업 아이디어를 비교하고, 후보를 조사해 사업계획서 초안을 만드는 4주 계획입니다.</p>
+          <a href="data/AI_%ED%99%9C%EC%9A%A9_%EC%84%B1%EC%9E%A5_%EA%B3%84%ED%9A%8D%EC%84%9C.docx" download aria-label="AI 활용 성장 계획서 Word 문서 다운로드">Word 문서 다운로드</a>
+        </article>
+        <article class="card document-card">
+          <h3>나의 커리어 자산 분석서</h3>
+          <p>인터뷰와 경험 기록을 바탕으로 자기주도적 실행, 문제 해결, 자원 활용 역량을 정리했습니다.</p>
+          <a href="data/%EB%82%98%EC%9D%98_%EC%BB%A4%EB%A6%AC%EC%96%B4_%EC%9E%90%EC%82%B0_%EB%B6%84%EC%84%9D%EC%84%9C_v3_%EC%B5%9C%EC%A2%85%EB%B3%B8.docx" download aria-label="나의 커리어 자산 분석서 Word 문서 다운로드">Word 문서 다운로드</a>
+        </article>
+      </div>
+
+      <div class="resource-grid gallery">
+        <figure class="card">
+          <a href="data/2027%20%EA%B0%9C%EC%9D%B8%20AI%20%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%20%EB%B9%84%EC%A0%84.png" aria-label="2027 개인 AI 업무 자동화 비전 원본 보기">
+            <img src="data/2027%20%EA%B0%9C%EC%9D%B8%20AI%20%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%20%EB%B9%84%EC%A0%84.png" width="1672" height="941" loading="lazy" alt="온라인 창업, 업무 자동화, 디지털 상품 제작을 소개하는 2027년 비전">
+          </a>
+          <figcaption>
+            <h3>2027 개인 AI 업무 자동화 비전</h3>
+            <p>실제 업무 한 건을 완료하고 같은 업무를 다시 실행해 검증하는 계획입니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <a href="data/width_1600.png" aria-label="자기소개 이미지 원본 보기">
+            <img src="data/width_1600.png" width="1599" height="900" loading="lazy" alt="김용호의 AI 업무 자동화와 온라인 창업 관심 분야 및 핵심 강점">
+          </a>
+          <figcaption>
+            <h3>자기소개 이미지</h3>
+            <p>정직, 실행, 문제 해결을 중심으로 관심 분야와 강점을 소개합니다.</p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <a href="data/KakaoTalk_20261204_134439486.png" aria-label="제품 전략·UX 포트폴리오 이미지 원본 보기">
+            <img src="data/KakaoTalk_20261204_134439486.png" width="903" height="516" loading="lazy" alt="제품 전략과 UX 설계를 주제로 한 영문 포트폴리오">
+          </a>
+          <figcaption>
+            <h3>제품 전략·UX 포트폴리오 이미지</h3>
+            <p>데이터와 사용자 경험을 연결하는 제품 전략을 시각화했습니다.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <script>
